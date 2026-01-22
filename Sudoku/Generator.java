@@ -1,3 +1,4 @@
+package Sudoku;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -9,13 +10,17 @@ import java.util.Random;
  */
 public class Generator{
 
-    private static long seed = 0; // TODO: Add a randomization for the seed to generate fresh games
-    private static int[][] board; // TODO: remove static instances through the file
+    private long seed = 0; // TODO: Add a randomization for the seed to generate fresh games
+    private int[][] board; 
     private String genVersion = "Generation Version: 1.0";
-    static Random randomization = new Random(seed);
+
+    Random randomization = new Random(seed);
 
     /** 
-    * TODO: Add the constructors javadoc 
+    * Creates a brand new board with a selected seed. 
+    * This Seed is given by the user. 
+    * 
+    * This is for Testing purposes only
     */
     public Generator(long seed){
         // this.seed = seed;
@@ -24,7 +29,9 @@ public class Generator{
     }
 
     /**
-     * TODO: Add the constructors javadoc
+     * Makes a brand new Sudoku board, with a random seed. 
+     * 
+     * The seed can be gotten with getSeed() and can be used for debugging and reports
      */
     public Generator(){
         fillBoardWithZero();
@@ -55,22 +62,7 @@ public class Generator{
         return board;
     }
     
-    /**
-     * TODO: this is going to be removed as its for testing purpose only
-     * TODO: remove all static refrences as well.
-     */
-    public static void main(String[] args) {        
-        fillBoardWithZero();
-        startToFillBoard();
-
-
-
-
-
-        boardCheck();
-    }
-
-    private static boolean startToFillBoard(){
+    private boolean startToFillBoard(){
         for(int i = 0; i < 9; i++){
             for(int j = 0; j < 9; j++){
                 if(board[i][j] == 0){
@@ -99,7 +91,7 @@ public class Generator{
         return true;
     }
 
-    private static boolean isValid(int row, int col, int value){
+    private boolean isValid(int row, int col, int value){
         // Horizontal and vertical Check
         for(int i = 0; i < 9; i++){
             if(board[i][col] == value) return false; // Horizontal Check
@@ -125,7 +117,7 @@ public class Generator{
     /**
      * Properly create the board and then fill all spots with zeros.
      */
-    private static void fillBoardWithZero(){
+    private void fillBoardWithZero(){
         board = new int[9][9];
 
         for(int i = 0; i < 9; i++){
@@ -135,29 +127,34 @@ public class Generator{
         }
     }
 
-    /**
-     * Just a private board check to see what we are working with
-     * TODO: Probably remove this function outside this file?
-     */
-    private static void boardCheck(){
-        System.out.println();
 
-        for(int i = 0; i < 9; i++){
-            for(int j = 0; j < 9; j++){
-                if(j == 2 || j == 5){
-                    System.out.print(board[i][j] + " | ");
-                }
-                else{
-                    System.out.print(board[i][j] + " ");
-                }
-            }
+    // Below is for testing only and has been commented out for now. 1/22/26 - TODO: Remove in the future
+    // private static void boardCheck(){
+    //     System.out.println();
 
-            if(i == 2 || i == 5){
-                System.out.println("\n");
-            }
-            else{           
-                System.out.println();
-            }
-        }
-    }
+    //     for(int i = 0; i < 9; i++){
+    //         for(int j = 0; j < 9; j++){
+    //             if(j == 2 || j == 5){
+    //                 System.out.print(board[i][j] + " | ");
+    //             }
+    //             else{
+    //                 System.out.print(board[i][j] + " ");
+    //             }
+    //         }
+
+    //         if(i == 2 || i == 5){
+    //             System.out.println("\n");
+    //         }
+    //         else{           
+    //             System.out.println();
+    //         }
+    //     }
+    // }
+
+    // public static void main(String[] args) {        
+    //     fillBoardWithZero();
+    //     startToFillBoard();
+    //     boardCheck();
+    // }
+
 }
