@@ -15,7 +15,7 @@ public class Generator{
     private int[][] board; 
     private String genVersion = "Generation Version: 1.0";
 
-    Random randomization = new Random(seed);
+    private Random randomization = new Random(seed);
 
     /** 
     * Creates a brand new board with a selected seed. 
@@ -63,6 +63,27 @@ public class Generator{
         return board;
     }
     
+    // ============================================ //
+
+    /**
+     * Step 1:
+     * Properly create the board and then fill all spots with zeros.
+     */
+    private void fillBoardWithZero(){
+        board = new int[9][9];
+
+        for(int i = 0; i < 9; i++){
+            for(int j = 0; j < 9; j++){
+                board[i][j] = 0;
+            }
+        }
+    }
+
+    /**
+     * Step 2: 
+     * Recursion board fill.
+     * @return true if valid placement else false; 
+     */
     private boolean startToFillBoard(){
         for(int i = 0; i < 9; i++){
             for(int j = 0; j < 9; j++){
@@ -92,6 +113,13 @@ public class Generator{
         return true;
     }
 
+    /**
+     * Checks the board to make sure that everything inside is valid
+     * @param row 
+     * @param col
+     * @param value
+     * @return true if valid, else false
+     */
     private boolean isValid(int row, int col, int value){
         // Horizontal and vertical Check
         for(int i = 0; i < 9; i++){
@@ -113,18 +141,5 @@ public class Generator{
         board[row][col] = value;
 
         return true;
-    }
-
-    /**
-     * Properly create the board and then fill all spots with zeros.
-     */
-    private void fillBoardWithZero(){
-        board = new int[9][9];
-
-        for(int i = 0; i < 9; i++){
-            for(int j = 0; j < 9; j++){
-                board[i][j] = 0;
-            }
-        }
     }
 }
