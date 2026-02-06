@@ -1,4 +1,5 @@
 package Sudoku;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -10,7 +11,7 @@ import java.util.Random;
  */
 public class Generator{
 
-    private long seed = 0; // TODO: Add a randomization for the seed to generate fresh games
+    private long seed = 1; // TODO: Add a randomization for the seed to generate fresh games
     private int[][] board; 
     private String genVersion = "Generation Version: 1.0";
 
@@ -23,7 +24,7 @@ public class Generator{
     * This is for Testing purposes only
     */
     public Generator(long seed){
-        // this.seed = seed;
+        this.seed = seed;
         fillBoardWithZero();
         startToFillBoard();
     }
@@ -126,35 +127,4 @@ public class Generator{
             }
         }
     }
-
-
-    // Below is for testing only and has been commented out for now. 1/22/26 - TODO: Remove in the future
-    // private static void boardCheck(){
-    //     System.out.println();
-
-    //     for(int i = 0; i < 9; i++){
-    //         for(int j = 0; j < 9; j++){
-    //             if(j == 2 || j == 5){
-    //                 System.out.print(board[i][j] + " | ");
-    //             }
-    //             else{
-    //                 System.out.print(board[i][j] + " ");
-    //             }
-    //         }
-
-    //         if(i == 2 || i == 5){
-    //             System.out.println("\n");
-    //         }
-    //         else{           
-    //             System.out.println();
-    //         }
-    //     }
-    // }
-
-    // public static void main(String[] args) {        
-    //     fillBoardWithZero();
-    //     startToFillBoard();
-    //     boardCheck();
-    // }
-
 }
