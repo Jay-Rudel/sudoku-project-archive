@@ -6,13 +6,15 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Checks the board and make sure that the board itself is unique. 
+ * Runs through the official board, removes a total number of tiles and returns the board in an "unsolved" unique state
  */
 public class OfficialBoard {
     private static int board[][];
     private static Random rng; // seed comes from the seed generator :)
     private static int numSolutions;
 
+    // TODO Remove Statics and mani function 
+    // TODO: add gets and sets and then function call
     public static void main(String[] args) {
         Generator generator = new Generator();
         board = generator.getBoard();
@@ -23,6 +25,8 @@ public class OfficialBoard {
 
         boardCheck(board);
     }
+
+    // ========================================= //
 
     /**
      * Counts the total number of empty cells left on the board
@@ -41,6 +45,14 @@ public class OfficialBoard {
         return returnVal;
     }
 
+    /**
+     * Different then the isValid from generator because it takes a copy of the board to run through
+     * @param copyBoard
+     * @param row
+     * @param col
+     * @param value
+     * @return true if valid else false
+     */
     private static boolean isValid(int copyBoard[][], int row, int col, int value){
         // Horizontal and vertical Check
         for(int i = 0; i < 9; i++){
@@ -64,6 +76,10 @@ public class OfficialBoard {
         return true;
     }
 
+    /**
+     * A housing unit to check to see if the board is unique and has only one solution.
+     * @return True if only one solution
+     */
     private static boolean validBoard(){
         numSolutions = 0;
 
@@ -75,6 +91,10 @@ public class OfficialBoard {
         return true;
     }
 
+    /**
+     * Recurisve map to see if there is more than one solution to the board.
+     * @param copyBoard the unit board, just acts as a fake to make sure it still works
+     */
     private static void validRecursiveSolve(int copyBoard[][]){
         if(numSolutions >= 2) return;
         
@@ -110,6 +130,17 @@ public class OfficialBoard {
         }
     }
 
+    /**
+     * Total tiles you want to remove
+     * 
+     * Easy: 37-43
+     * Medium: TODO: get the numbers
+     * Hard: 47-50
+     * Master: TODO: get the numbers
+     * GrandMaster: 52-56
+     * 
+     * @param numberToRemove total number to remove
+     */
     private static void removeTiles(int numberToRemove){
         int tempNum;
         if(numberToRemove < 0 || numberToRemove > 81){
@@ -145,6 +176,8 @@ public class OfficialBoard {
         }
     }
 
+
+    // TODO: Remove this function (stored inside tempfile.java). Used for testing the board print to verify file
     private static void boardCheck(int[][] board){
         System.out.println();
 

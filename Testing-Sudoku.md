@@ -4,7 +4,7 @@ Missing: 43, 39, 37, 43, 41
 Medium ()
 Missing:
 
-Hard()
+Hard(47-50)
 Missing: 48, 48, 49, 50, 47, 49
 
 expert()
@@ -13,7 +13,7 @@ missing:
 Master()
 Missing: 
 
-GrandMaster()
+GrandMaster(52-56)
 Missing: 56, 56, 53, 52
 
 
