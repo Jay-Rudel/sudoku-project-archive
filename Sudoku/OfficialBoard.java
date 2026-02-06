@@ -10,7 +10,7 @@ import java.util.Random;
  */
 public class OfficialBoard {
     private static int board[][];
-    private static Random rng; // seed
+    private static Random rng; // seed comes from the seed generator :)
     private static int numSolutions;
 
     public static void main(String[] args) {
