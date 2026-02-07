@@ -19,15 +19,6 @@ public class GameBoardPiece {
         correctValue = 0; // No input;
         userValue = 0; // No input
     }
-
-    /**
-     * Creates a brand new game piece
-     * @param value Auto stores this as the correct value for the game piece
-     */
-    public GameBoardPiece(int value){
-        super();
-        correctValue = value;
-    }
     
     // Setters //
 
