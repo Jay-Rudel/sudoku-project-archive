@@ -9,7 +9,7 @@ import java.util.Random;
  * Runs through the official board, removes a total number of tiles and returns the board in an "unsolved" unique state
  */
 public class OfficialBoard {
-    private static int board[][];
+    private static int board[][]; // TODO: potentially fix it to GameBoardPiece so we can use two things...
     private static Random rng; // seed comes from the seed generator :)
     private static int numSolutions;
 
