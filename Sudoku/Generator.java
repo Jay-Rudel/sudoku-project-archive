@@ -60,7 +60,14 @@ public class Generator{
      * @return the board
      */
     public int[][] getBoard(){
-        return board;
+        int[][] copyBoard = new int[9][9];
+
+        for(int i = 0; i < 9; i++){
+            for(int j = 0; j < 9; j++){
+                copyBoard[i][j] = board[i][j];
+            }
+        }
+        return copyBoard;
     }
     
     // ============================================ //
