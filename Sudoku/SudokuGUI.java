@@ -10,7 +10,7 @@ public class SudokuGUI {
         sudokuBoard.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         SudokuBoardPanel panel = new SudokuBoardPanel();
-        // sudokuBoard.getContentPane().add(panel);
+        sudokuBoard.getContentPane().add(panel);
 
         //Setting it all up and making sure it works
         sudokuBoard.pack();
