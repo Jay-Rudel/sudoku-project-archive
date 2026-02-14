@@ -251,8 +251,8 @@ public class OfficialBoard {
      * E -> Easy: 37-43
      * Me -> Medium: 44-46
      * H -> Hard: 47-50
-     * X -> Expert: TODO: get the numbers
-     * Ma -> Master: TODO: get the numbers
+     * X -> Expert: 51-53
+     * Ma -> Master: 54-56
      * GM -> GrandMaster: 52-56
      * 
      * @param dif
@@ -275,11 +275,11 @@ public class OfficialBoard {
                 break;
             
             case "X": // Expert
-                returnVal = 0 + rng.nextInt(4); // Can add FIXME: FIND NUMBERS
+                returnVal = 51 + rng.nextInt(3); // Can add 0-2
                 break;
 
             case "Ma": // Master 
-                returnVal = 0 + rng.nextInt(0); // Can add FIXME: find the numbres 
+                returnVal = 54 + rng.nextInt(3); // Can add 0-2
                 break;
 
             case "GM": // GrandMaster
