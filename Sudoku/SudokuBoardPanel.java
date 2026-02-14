@@ -7,7 +7,15 @@ import Sudoku.GameBoardPiece;
 // J* imports
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+
+// Colors
+import java.awt.Color; // To mark if something is read
+
+// 
+import java.awt.event.ActionEvent; // being able to place a number
+import java.awt.event.ActionListener;
 
 public class SudokuBoardPanel extends JPanel{
     //Instance Variables
@@ -24,6 +32,8 @@ public class SudokuBoardPanel extends JPanel{
     public SudokuBoardPanel(){
 
     }
+
+// +=================================================================================+
 
 
 
@@ -42,5 +52,35 @@ public class SudokuBoardPanel extends JPanel{
 
     }
 
+// +=================================================================================+
 
+    /**
+     * Detects if a valid tile gets clicked
+     * 
+     */
+    private class GameGridListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            
+        }
+    }
+
+    /**
+     * Detects if the player would like to start a new game
+     * If clicked resets the board.
+     */
+    private class newGameButtonListener implements ActionListener {
+    
+        @Override
+        public void actionPerformed(ActionEvent e){
+            try{
+                
+                
+            }
+            catch(Exception alpha){
+                
+            }
+        }
+    }
 }
