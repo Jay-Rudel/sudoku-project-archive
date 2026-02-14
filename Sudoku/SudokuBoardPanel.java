@@ -46,6 +46,13 @@ public class SudokuBoardPanel extends JPanel{
     // Helper methods //
 
     /**
+     * Sets the board to be empty
+     */
+    private void setBoard(){
+
+    }
+
+    /**
      * Resets the game allowing for a new selection to be choosen for difficulty
      */
     private void newGame(){

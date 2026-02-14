@@ -1,14 +1,16 @@
 package Sudoku;
 
+import javax.swing.JButton;
+
 /**
  * Future update use maybe??
  * @author Jay Rudel
  */
-public class GameBoardPiece {
+public class GameBoardPiece extends JButton{
     private boolean isVisble;
     private boolean isCorrect;
     private int correctValue;
-    private int userValue; 
+    private int userValue;
 
     /**
      * Creates a brand new Game Piece. Holding information for back end and display
