@@ -9,21 +9,99 @@ import java.util.Random;
  * Runs through the official board, removes a total number of tiles and returns the board in an "unsolved" unique state
  */
 public class OfficialBoard {
-    private static int board[][]; // TODO: potentially fix it to GameBoardPiece so we can use two things...
-    private static Random rng; // seed comes from the seed generator :)
-    private static int numSolutions;
+    // A unsolved and a solved board for the game user
+    private int board[][];
+    private int solved[][];
 
-    // TODO Remove Statics and mani function 
-    // TODO: add gets and sets and then function call
-    public static void main(String[] args) {
-        Generator generator = new Generator();
-        board = generator.getBoard();
+    // Private variables used inside this file.
+    private Random rng; // seed comes from the seed generator :)
+    private int numSolutions; // unneeded
 
-        rng = new Random(generator.getSeed());
+    // Private holders for Versions and Seed
+    private String remVers = "Removal Version is: 1.0";
+    private String genVer;
+    private long seed;
 
-        removeTiles(0);
+    public OfficialBoard(String difficulty){ 
+        Generator gen = new Generator();
+        board = gen.getBoard();
+        solved = gen.getBoard();
 
-        boardCheck(board);
+        seed = gen.getSeed();
+        rng = new Random(seed); 
+
+        genVer = gen.getVersion(); // Gives me the Gen version
+
+        int dif = whatDifficulty(difficulty);
+
+        removeTiles(dif);
+    }
+
+    // Getters
+
+    /**
+     * Returns the GenVersion
+     * @return
+     */
+    public String genVersion(){
+        return genVer;
+    }
+
+    /**
+     * Returns the remVersion
+     * @return
+     */
+    public String remVersion(){
+        return remVers;
+    }
+
+    /**
+     * Gives the total versions of both the genVersion and remVersion
+     */
+    public String totalVersions(){
+        String tempString = "";
+        tempString += genVer + "\n" + remVers;
+        tempString += "Seed: " + seed;
+
+        return tempString;
+    }
+
+    /**
+     * Solved board to view as a check
+     * @return
+     */
+    public int[][] solvedBoard(){
+        int[][] copyBoard = new int[9][9];
+
+        for(int i = 0; i < 9; i++){
+            for(int j = 0; j < 9; j++){
+                copyBoard[i][j] = solved[i][j];
+            }
+        }
+        return copyBoard;
+    }
+
+    /**
+     * Unsolved board to help 
+     * @return
+     */
+    public int[][] unsolvedBoard(){
+        int[][] copyBoard = new int[9][9];
+
+        for(int i = 0; i < 9; i++){
+            for(int j = 0; j < 9; j++){
+                copyBoard[i][j] = board[i][j];
+            }
+        }
+        return copyBoard;
+    }
+
+    /**
+     * Returns the seed for someone that so we can see what is going on.
+     * @return
+     */
+    public long seed(){
+        return seed;
     }
 
     // ========================================= //
@@ -33,7 +111,7 @@ public class OfficialBoard {
      * @param copyBoard
      * @return
      */
-    private static int numEmptyCells(int copyBoard[][]){
+    private int numEmptyCells(int copyBoard[][]){
         int returnVal = 0;
 
         for(int i = 0; i < 9; i++){
@@ -53,7 +131,7 @@ public class OfficialBoard {
      * @param value
      * @return true if valid else false
      */
-    private static boolean isValid(int copyBoard[][], int row, int col, int value){
+    private boolean isValid(int copyBoard[][], int row, int col, int value){
         // Horizontal and vertical Check
         for(int i = 0; i < 9; i++){
             if(copyBoard[i][col] == value) return false; // Horizontal Check
@@ -80,7 +158,7 @@ public class OfficialBoard {
      * A housing unit to check to see if the board is unique and has only one solution.
      * @return True if only one solution
      */
-    private static boolean validBoard(){
+    private boolean validBoard(){
         numSolutions = 0;
 
         validRecursiveSolve(board);
@@ -95,7 +173,7 @@ public class OfficialBoard {
      * Recurisve map to see if there is more than one solution to the board.
      * @param copyBoard the unit board, just acts as a fake to make sure it still works
      */
-    private static void validRecursiveSolve(int copyBoard[][]){
+    private void validRecursiveSolve(int copyBoard[][]){
         if(numSolutions >= 2) return;
         
         if(numEmptyCells(copyBoard) == 0){
@@ -131,17 +209,10 @@ public class OfficialBoard {
     }
 
     /**
-     * Total tiles you want to remove
-     * 
-     * Easy: 37-43
-     * Medium: TODO: get the numbers
-     * Hard: 47-50
-     * Master: TODO: get the numbers
-     * GrandMaster: 52-56
-     * 
+     * Total tiles that will be removed
      * @param numberToRemove total number to remove
      */
-    private static void removeTiles(int numberToRemove){
+    private void removeTiles(int numberToRemove){
         int tempNum;
         if(numberToRemove < 0 || numberToRemove > 81){
             System.out.println("FAILED");
@@ -176,39 +247,46 @@ public class OfficialBoard {
         }
     }
 
+    /**
+     * E -> Easy: 37-43
+     * Me -> Medium: 44-46
+     * H -> Hard: 47-50
+     * X -> Expert: TODO: get the numbers
+     * Ma -> Master: TODO: get the numbers
+     * GM -> GrandMaster: 52-56
+     * 
+     * @param dif
+     * @return
+     */
+    private int whatDifficulty(String dif){
+        int returnVal = 0;
 
-    // TODO: Remove this function (stored inside tempfile.java). Used for testing the board print to verify file
-    private static void boardCheck(int[][] board){
-        System.out.println();
+        switch (dif) {
+            case "E": // Easy
+                returnVal = 37 + rng.nextInt(7); // Can add 0-6
+                break;
+        
+            case "Me": // Medium
+                returnVal = 44 + rng.nextInt(3); // Can add 0-2
+                break;
 
-        for(int i = 0; i < 9; i++){
-            for(int j = 0; j < 9; j++){
-                if(j == 2 || j == 5){
-                    if(board[i][j] == 0){
-                        System.out.print("X");
-                    }
-                    else{
-                        System.out.print(board[i][j]);
-                    }
-                    System.out.print(" | ");
-                }
-                else{
-                    if(board[i][j] == 0){
-                        System.out.print("X");
-                    }
-                    else{
-                        System.out.print(board[i][j]);
-                    }
-                    System.out.print(" ");
-                }
-            }
+            case "H": // Hard
+                returnVal = 47 + rng.nextInt(4); // Can add 0-3
+                break;
+            
+            case "X": // Expert
+                returnVal = 0 + rng.nextInt(4); // Can add FIXME: FIND NUMBERS
+                break;
 
-            if(i == 2 || i == 5){
-                System.out.println("\n");
-            }
-            else{           
-                System.out.println();
-            }
+            case "Ma": // Master 
+                returnVal = 0 + rng.nextInt(0); // Can add FIXME: find the numbres 
+                break;
+
+            case "GM": // GrandMaster
+                returnVal = 52 + rng.nextInt(3); // Can add 0-3
+                break;
         }
+
+        return returnVal;
     }
 }

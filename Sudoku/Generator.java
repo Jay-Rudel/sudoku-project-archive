@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Random;
  
 /**
- * 
+ * Generates a brand new solved board for Sudoku. OfficialBoard.java removes numbers and a solved, and unsolved board.
  * @author Jay Rudel
  */
 public class Generator{
