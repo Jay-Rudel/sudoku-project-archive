@@ -37,6 +37,20 @@ public class OfficialBoard {
         removeTiles(dif);
     }
 
+    public OfficialBoard(String difficulty, long seed){
+        Generator gen = new Generator(seed);
+        board = gen.getBoard();
+        solved = gen.getBoard();
+
+        rng = new Random(seed); 
+
+        genVer = gen.getVersion(); // Gives me the Gen version
+
+        int dif = whatDifficulty(difficulty);
+
+        removeTiles(dif);
+    }
+
     // Getters
 
     /**
