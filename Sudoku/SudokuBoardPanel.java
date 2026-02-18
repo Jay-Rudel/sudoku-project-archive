@@ -26,17 +26,37 @@ public class SudokuBoardPanel extends JPanel{
 
     private JButton newGame; // Starts a new game after a popup asking for a new difficulty
 
+    // generator stuffs
+    private OfficialBoard curGenerator;
+
     
     
     /** Public constructor for the game :) */
     public SudokuBoardPanel(){
-
+    
     }
+
 
 // +=================================================================================+
 
+    /**
+     * Only run this one if not making a connection board
+     */
+    private void genTime(){
+        curGenerator = new Generator();
 
+        newGame();
+    }
 
+    /**
+     * Only run this one for making a copy of a board to run together
+     * @param seed
+     */
+    private void genTime(long seed){
+        curGenerator = new OfficialBoard(); //
+
+        newGame();
+    }
 
 
 
@@ -48,15 +68,33 @@ public class SudokuBoardPanel extends JPanel{
     /**
      * Sets the board to be empty
      */
-    private void setBoard(){
+    private void setEmptyBoard(){
+        gameBoard = new GameBoardPiece[9][9];
+        gameMisses = 0;
 
+        int[][] solved = curGenerator.solvedBoard();
+        int[][] tilesRem = curGenerator.unsolvedBoard();
+
+        for(int i = 0; i < 9; i++){
+            for(int j = 0; j < 9; j++){
+                gameBoard[i][j] = new GameBoardPiece(solved[i][j]);
+                if(tilesRem[i][j] != 0){
+                    gameBoard[i][j].setUserValue(solved[i][j]); // should show visible 
+                    gameBoard[i][j].setIsCorrect(true);
+                    gameBoard[i][j].setIsVisble(true);
+                }
+                else{
+                    gameBoard[i][j].setUserValue(0);
+                }
+            }
+        }
     }
 
     /**
      * Resets the game allowing for a new selection to be choosen for difficulty
      */
     private void newGame(){
-
+        setEmptyBoard(); // creates and makes a brand new game :)
     }
 
 // +=================================================================================+
