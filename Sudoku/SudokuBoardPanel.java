@@ -5,13 +5,18 @@ import Sudoku.OfficialBoard;
 import Sudoku.GameBoardPiece;
 
 // J* imports
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 // Colors
+import java.awt.BorderLayout;
 import java.awt.Color; // To mark if something is read
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
 
 // 
 import java.awt.event.ActionEvent; // being able to place a number
@@ -33,7 +38,41 @@ public class SudokuBoardPanel extends JPanel{
     
     /** Public constructor for the game :) */
     public SudokuBoardPanel(){
-    
+        this.setLayout(new BorderLayout());
+        this.setBackground(new Color(245, 245, 245));
+
+        JLabel title = new JLabel("Sudoku", JLabel.CENTER);
+        title.setFont(new Font("SansSerif", Font.BOLD, 24));
+        title.setBorder(BorderFactory.createEmptyBorder(12, 0, 12, 0));
+        this.add(title, BorderLayout.NORTH);
+
+        JPanel gridPanel = new JPanel(new GridLayout(9, 9));
+        gridPanel.setBackground(Color.WHITE);
+        gridPanel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+
+        gameBoard = new GameBoardPiece[9][9];
+
+        for(int row = 0; row < 9; row++){
+            for(int col = 0; col < 9; col++){
+                GameBoardPiece tile = new GameBoardPiece();
+                tile.setFocusable(false);
+                tile.setBackground(Color.WHITE);
+                tile.setPreferredSize(new Dimension(55, 55));
+                tile.setFont(new Font("SansSerif", Font.PLAIN, 20));
+
+                int top = (row % 3 == 0) ? 3 : 1;
+                int left = (col % 3 == 0) ? 3 : 1;
+                int bottom = ((row + 1) % 3 == 0) ? 3 : 1;
+                int right = ((col + 1) % 3 == 0) ? 3 : 1;
+
+                tile.setBorder(BorderFactory.createMatteBorder(top, left, bottom, right, Color.BLACK));
+
+                gameBoard[row][col] = tile;
+                gridPanel.add(tile);
+            }
+        }
+
+        this.add(gridPanel, BorderLayout.CENTER);
     }
 
 
