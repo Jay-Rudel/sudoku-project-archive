@@ -25,7 +25,7 @@ import java.awt.event.ActionListener;
 public class SudokuBoardPanel extends JPanel{
     //Instance Variables
     private GameBoardPiece gameBoard[][];
-    private int gameMisses; // Resets ever new Game
+    private int gameMisses; // Resets every new Game
 
     private JLabel difficulty; // Displays what dificulty it is
 
@@ -71,19 +71,20 @@ public class SudokuBoardPanel extends JPanel{
                 gridPanel.add(tile);
             }
         }
+        genTime("E"); //initial setup
+
+        populateBoard(); // Board does get initally created but doesnt fill board and display yet...
 
         this.add(gridPanel, BorderLayout.CENTER);
     }
-
-
+        
 // +=================================================================================+
 
     /**
      * Only run this one if not making a connection board
      */
-    private void genTime(){
-        curGenerator = new Generator();
-
+    private void genTime(String difficulty){
+        curGenerator = new OfficialBoard(difficulty);
         newGame();
     }
 
@@ -91,40 +92,60 @@ public class SudokuBoardPanel extends JPanel{
      * Only run this one for making a copy of a board to run together
      * @param seed
      */
-    private void genTime(long seed){
-        curGenerator = new OfficialBoard(); //
-
+    private void genTime(String difficulty, long seed){
+        curGenerator = new OfficialBoard(difficulty, seed); //
         newGame();
     }
 
 
+    private void populateBoard(){
+        for(int row = 0; row < 9; row++){
+            for(int col = 0; col < 9; col++){
+                // Time to check to see if the hint is visible or not
 
-
-
+                if(gameBoard[row][col].getIsVisble()){
+                    gameBoard[row][col].setText(String.valueOf(gameBoard[row][col].getCorrectValue()));
+                }
+                else{
+                    gameBoard[row][col].setText("");
+                }
+            }
+        }
+    }
 
     // Helper methods //
 
     /**
      * Sets the board to be empty
      */
-    private void setEmptyBoard(){
-        gameBoard = new GameBoardPiece[9][9];
-        gameMisses = 0;
-
+    private void validateBoard(){
         int[][] solved = curGenerator.solvedBoard();
         int[][] tilesRem = curGenerator.unsolvedBoard();
 
         for(int i = 0; i < 9; i++){
             for(int j = 0; j < 9; j++){
-                gameBoard[i][j] = new GameBoardPiece(solved[i][j]);
+                GameBoardPiece tile = gameBoard[i][j];
+
                 if(tilesRem[i][j] != 0){
-                    gameBoard[i][j].setUserValue(solved[i][j]); // should show visible 
-                    gameBoard[i][j].setIsCorrect(true);
-                    gameBoard[i][j].setIsVisble(true);
+                    tile.setCorrectValue(solved[i][j]); // should show visible 
+                    tile.setIsCorrect(true);
+                    tile.setIsVisble(true);
                 }
-                else{
-                    gameBoard[i][j].setUserValue(0);
-                }
+            }
+        }
+    }
+
+    /**
+     * Resets the board to be empty and ready for a new game
+     */
+    private void makeBoardEmpty(){
+        for(int i = 0; i < 9; i++){
+            for(int j = 0; j < 9; j++){
+                GameBoardPiece tile = gameBoard[i][j];
+                tile.setCorrectValue(0);
+                tile.setUserValue(0);
+                tile.setIsCorrect(false);
+                tile.setIsVisble(false);
             }
         }
     }
@@ -133,7 +154,9 @@ public class SudokuBoardPanel extends JPanel{
      * Resets the game allowing for a new selection to be choosen for difficulty
      */
     private void newGame(){
-        setEmptyBoard(); // creates and makes a brand new game :)
+        gameMisses = 0;
+        makeBoardEmpty();
+        validateBoard(); // creates and makes a brand new game :)
     }
 
 // +=================================================================================+
